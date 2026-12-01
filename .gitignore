@@ -1,0 +1,17 @@
+# Ignore large raw and processed CSV/ZIP files (GitHub 100 MB limit)
+data/*.csv
+*.zip
+
+# Ignore Jupyter Notebook auto-save checkpoints
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# Ignore Python cache and virtual environments
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Ignore OS-generated clutter
+.DS_Store
+Thumbs.db
