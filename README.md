@@ -2,12 +2,13 @@
 
 ![Power BI Dashboard Preview](dashboard_preview.png)
 
-## Executive Summary
-An end-to-end conversion funnel and cart abandonment analysis of **3.53 million** clickstream events from an online cosmetics retailer (December 2019). Combining **Python (Pandas, SciPy)**, **SQL (DuckDB)**, and **Power BI**, this project diagnoses checkout drop-off drivers and quantifies revenue recovery opportunities.
+## Overview
+This project analyzes 3.53 million clickstream events from an online cosmetics store (December 2019) to find out why shoppers abandon their carts and where the store can recover lost revenue. I cleaned the raw logs in Python (Pandas), ran session and behavioral funnel queries in SQL (DuckDB), checked statistical significance with SciPy, and built an interactive dashboard in Power BI.
 
-* **Headline Problem:** **82.51%** of cart sessions are abandoned, leaving **$3.83M** in unpurchased carts against **$1.08M** in realized monthly revenue (a 3.5x gap).
-* **Core Discovery:** Shoppers are multi-item basket builders (**63.08%** immediately add another item after carting), and converted carts have more than double the median value of abandoned carts (**$24.02 vs. $11.28**, *p* < 0.0001).
-* **Business Impact:** Recovering just **5%** of abandoned cart value generates **~$191.7K/month** in incremental revenue.
+* 82.51% of cart sessions ended without a purchase, leaving $3.83M in abandoned carts compared to $1.08M in completed sales.
+* Most shoppers build multi-item baskets rather than buying right away (63.08% add another product immediately after their first cart event).
+* Completed orders have more than double the median cart value of abandoned ones ($24.02 vs. $11.28, p < 0.0001).
+* Recovering even 5% of abandoned cart value adds roughly $191.7K in monthly revenue.
 
 ---
 
@@ -62,10 +63,10 @@ Tested whether session cart value significantly differs between abandoned and co
 
 ---
 
-## Business Recommendations (Revenue Recovery Plan)
-1. **Launch a "$25 Free Shipping" Progress Bar in the Cart Drawer:** Directly bridges the statistically proven gap between abandoned (**$11.28**) and converted (**$24.02**) median baskets, offsetting checkout shipping shock on small cosmetic orders.
-2. **Introduce Tiered Multi-Item Bundles ("Buy 3, Get 10% Off"):** Leverages the **82.26%** multi-item basket-building behavior found via SQL `LEAD()` analysis rather than pushing single-item "Buy Now" buttons.
-3. **Deploy Automated 1-Hour Cart Recovery Triggers on Peak Days:** Prioritize automated email/push reminders for Mid-Range and Premium carts during high-abandonment December holiday windows (Dec 8–10 and Dec 15–17).
+## Recommendations
+1. **Add a "$25 Free Shipping" progress bar in the cart drawer:** Converted carts sit around a $24 median while abandoned carts sit near $11. A clear $25 threshold nudges small-basket shoppers to add one more item instead of leaving when they see shipping costs.
+2. **Offer multi-item bundles (e.g., "Buy 3, Get 10% Off"):** Since over 82% of cart actions lead to adding or viewing more products, bundle discounts fit how people actually shop here better than single-item pop-ups.
+3. **Send 1-hour cart reminders on peak days:** Focus automated email or push reminders on Mid-Range and Premium carts during heavy December shopping spikes (Dec 8–10 and Dec 15–17).
 
 ---
 
